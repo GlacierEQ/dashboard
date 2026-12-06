@@ -24,6 +24,7 @@
     "test:dev:build": "vitest run tests/development/template-build.test.ts",
     "clean": "rm -rf .next node_modules && bun install",
     "<<<<<<< Testing": "",
+    "test:security-headers": "bun scripts/test-security-headers.mjs",
     "test:run": "bun scripts:check-app-env && vitest run",
     "test:integration": "bun scripts:check-app-env && vitest run tests/integration/",
     "test:unit": "vitest run tests/unit/",

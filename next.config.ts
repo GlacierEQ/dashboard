@@ -14,6 +14,9 @@ const browserNodeModuleStubs = {
   'node:path': browserStub('path.ts'),
 }
 
+const contentSecurityPolicy =
+  "object-src 'none'; base-uri 'self'; frame-ancestors 'self'"
+
 const config: NextConfig = {
   reactStrictMode: true,
   reactCompiler: true,
@@ -76,6 +79,9 @@ const config: NextConfig = {
           key: 'X-Frame-Options',
           value: 'SAMEORIGIN',
         },
+        ...(process.env.NODE_ENV === 'production'
+          ? [{ key: 'Content-Security-Policy', value: contentSecurityPolicy }]
+          : []),
       ],
     },
   ],
